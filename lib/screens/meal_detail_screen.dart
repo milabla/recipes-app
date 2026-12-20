@@ -71,6 +71,13 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               width: double.infinity,
               height: 250,
               fit: BoxFit.cover,
+              loadingBuilder: (context, child, progress) {
+                if (progress == null) return child;
+                return const SizedBox(
+                  height: 250,
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              },
               errorBuilder: (c, e, s) => const Icon(Icons.broken_image, size: 80),
             ),
           ),
@@ -81,6 +88,14 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           ),
           const SizedBox(height: 4),
           Text('${meal.category} • ${meal.area}'),
+          if (meal.youtube.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            ElevatedButton.icon(
+              onPressed: () => _openYoutube(meal.youtube),
+              icon: const Icon(Icons.play_circle_fill),
+              label: const Text('Watch on YouTube'),
+            ),
+          ],
           const SizedBox(height: 20),
           const Text(
             'Ingredients',
@@ -120,14 +135,6 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
             }
             return Text(text);
           }),
-          if (meal.youtube.isNotEmpty) ...[
-            const SizedBox(height: 20),
-            ElevatedButton.icon(
-              onPressed: () => _openYoutube(meal.youtube),
-              icon: const Icon(Icons.play_circle_fill),
-              label: const Text('Watch on YouTube'),
-            ),
-          ],
         ],
       ),
     );

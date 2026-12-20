@@ -67,6 +67,18 @@ class _MealsScreenState extends State<MealsScreen> {
         title: Text(widget.category),
         centerTitle: true,
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        actions: [
+          IconButton(
+            tooltip: 'Random recipe',
+            icon: const Icon(Icons.casino),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const MealDetailScreen()),
+              );
+            },
+          ),
+        ],
       ),
       body: Column(
         children: [

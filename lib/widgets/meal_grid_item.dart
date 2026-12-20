@@ -17,10 +17,21 @@ class MealGridItem extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: Image.network(
-                meal.thumbnail,
-                fit: BoxFit.cover,
-                errorBuilder: (c, e, s) => const Icon(Icons.broken_image, size: 60),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.network(
+                    meal.thumbnail,
+                    fit: BoxFit.cover,
+                    loadingBuilder: (context, child, progress) {
+                      if (progress == null) return child;
+                      return const Center(child: CircularProgressIndicator());
+                    },
+                    errorBuilder: (c, e, s) =>
+                        const Icon(Icons.broken_image, size: 60),
+                  ),
+                ),
               ),
             ),
             Padding(

@@ -18,12 +18,24 @@ class CategoryCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              Image.network(
-                category.thumbnail,
-                width: 100,
-                height: 80,
-                fit: BoxFit.contain,
-                errorBuilder: (c, e, s) => const Icon(Icons.broken_image, size: 60),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.network(
+                  category.thumbnail,
+                  width: 100,
+                  height: 80,
+                  fit: BoxFit.cover,
+                  loadingBuilder: (context, child, progress) {
+                    if (progress == null) return child;
+                    return const SizedBox(
+                      width: 100,
+                      height: 80,
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  },
+                  errorBuilder: (c, e, s) =>
+                      const Icon(Icons.broken_image, size: 60),
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(

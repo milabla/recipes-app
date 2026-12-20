@@ -1,17 +1,68 @@
-# lab2_mis_recipes_app
+# Recipes App
 
-A new Flutter project.
+A Flutter application for browsing recipes, built on top of the [TheMealDB](https://www.themealdb.com/api.php) API. Developed as Lab Exercise 2 for the Mobile Information Systems course.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **Categories** - a list of all meal categories with an image, name and short description, with search.
+- **Meals by category** - tapping a category opens a grid of meals from that category, with search.
+- **Recipe details** - image, name, ingredients with measures, instructions and a YouTube link (when available).
+- **Random recipe** - a button in the app bar that opens a random recipe with all details.
 
-A few resources to get you started if this is your first Flutter project:
+## API endpoints
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+| Purpose | Endpoint |
+| --- | --- |
+| Categories | `categories.php` |
+| Meals by category | `filter.php?c={category}` |
+| Search meals | `search.php?s={query}` |
+| Recipe details | `lookup.php?i={id}` |
+| Random recipe | `random.php` |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Base URL: `https://www.themealdb.com/api/json/v1/1/`
+
+## Project structure
+
+```
+lib/
+  main.dart
+  models/      category, meal_summary, meal_detail
+  services/    meal_service (all API calls)
+  screens/     categories_screen, meals_screen, meal_detail_screen
+  widgets/     category_card, meal_grid_item, search_field
+```
+
+## Packages
+
+- [`http`](https://pub.dev/packages/http) - network requests
+- [`url_launcher`](https://pub.dev/packages/url_launcher) - opening YouTube links
+
+## Getting started
+
+```
+flutter pub get
+flutter run
+```
+
+On Windows, Developer Mode must be enabled to build projects that use plugins.
+
+## Screenshots
+
+### Categories
+
+![Categories](screenshots/categories.png)
+
+![Searching categories](screenshots/categories_search.png)
+
+### Meals by category
+
+![Pasta meals](screenshots/meals_pasta.png)
+
+![Vegan meals](screenshots/meals_vegan.png)
+
+### Recipe details
+
+![Recipe details](screenshots/recipe_top.png)
+
+![Recipe ingredients and instructions](screenshots/recipe_instructions.png)
+
