@@ -64,9 +64,7 @@ class _MealsScreenState extends State<MealsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.category),
-        centerTitle: true,
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: Text('🍴 ${widget.category}'),
         actions: [
           IconButton(
             tooltip: 'Random recipe',
@@ -80,11 +78,16 @@ class _MealsScreenState extends State<MealsScreen> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          SearchField(hint: 'Search meals', onChanged: _search),
-          Expanded(child: _buildBody()),
-        ],
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: Column(
+            children: [
+              SearchField(hint: 'Search meals', onChanged: _search),
+              Expanded(child: _buildBody()),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -106,12 +109,12 @@ class _MealsScreenState extends State<MealsScreen> {
     if (_shown.isEmpty) return const Center(child: Text('No results'));
 
     return GridView.builder(
-      padding: const EdgeInsets.all(8),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
+      padding: const EdgeInsets.all(12),
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 220,
         childAspectRatio: 0.85,
-        crossAxisSpacing: 4,
-        mainAxisSpacing: 4,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
       ),
       itemCount: _shown.length,
       itemBuilder: (context, index) {

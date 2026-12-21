@@ -48,21 +48,15 @@ On Windows, Developer Mode must be enabled to build projects that use plugins.
 
 ## Screenshots
 
-### Categories
+### Categories and meals
 
-![Categories](screenshots/categories.png)
-
-![Searching categories](screenshots/categories_search.png)
-
-### Meals by category
-
-![Pasta meals](screenshots/meals_pasta.png)
-
-![Vegan meals](screenshots/meals_vegan.png)
+| Categories | Searching categories | Meals in a category |
+| --- | --- | --- |
+| <img src="screenshots/categories.png" width="260"> | <img src="screenshots/categories_search.png" width="260"> | <img src="screenshots/meals_beef.png" width="260"> |
 
 ### Recipe details
 
-![Recipe details](screenshots/recipe_top.png)
-
-![Recipe ingredients and instructions](screenshots/recipe_instructions.png)
+| Recipe with YouTube link | Ingredients and instructions | Another recipe |
+| --- | --- | --- |
+| <img src="screenshots/recipe_top.png" width="260"> | <img src="screenshots/recipe_instructions.png" width="260"> | <img src="screenshots/recipe_soup.png" width="260"> |
 

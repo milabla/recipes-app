@@ -50,9 +50,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Categories'),
-        centerTitle: true,
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: const Text('🍽️ Categories'),
         actions: [
           IconButton(
             tooltip: 'Random recipe',
@@ -66,14 +64,19 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          SearchField(
-            hint: 'Search categories',
-            onChanged: (value) => setState(() => _query = value),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: Column(
+            children: [
+              SearchField(
+                hint: 'Search categories',
+                onChanged: (value) => setState(() => _query = value),
+              ),
+              Expanded(child: _buildBody(filtered)),
+            ],
           ),
-          Expanded(child: _buildBody(filtered)),
-        ],
+        ),
       ),
     );
   }
