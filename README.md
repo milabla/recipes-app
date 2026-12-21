@@ -52,11 +52,11 @@ On Windows, Developer Mode must be enabled to build projects that use plugins.
 
 | Categories | Searching categories | Meals in a category |
 | --- | --- | --- |
-| <img src="screenshots/categories.png" width="260"> | <img src="screenshots/categories_search.png" width="260"> | <img src="screenshots/meals_beef.png" width="260"> |
+| <img src="screenshots/categories.png" width="260" height="480"> | <img src="screenshots/categories_search.png" width="260" height="480"> | <img src="screenshots/meals_beef.png" width="260" height="480"> |
 
 ### Recipe details
 
 | Recipe with YouTube link | Ingredients and instructions | Another recipe |
 | --- | --- | --- |
-| <img src="screenshots/recipe_top.png" width="260"> | <img src="screenshots/recipe_instructions.png" width="260"> | <img src="screenshots/recipe_soup.png" width="260"> |
+| <img src="screenshots/recipe_top.png" width="260" height="480"> | <img src="screenshots/recipe_instructions.png" width="260" height="480"> | <img src="screenshots/recipe_soup.png" width="260" height="480"> |
 
