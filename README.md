@@ -85,6 +85,6 @@ All screenshots below are from Lab 3 (favorites, Firebase and notifications).
 | --- | --- | --- |
 | <img src="screenshots/mis_3_firebase.png" width="260" height="494"> | <img src="screenshots/mis_3_notification.png" width="260" height="494"> | <img src="screenshots/mis_3_notification_vo_App.png" width="260" height="494"> |
 
-| Random recipe of the day opened from the notification |
-| --- |
-| <img src="screenshots/mis_3_randomRecipe.png" width="260" height="494"> |
+| Random recipe of the day opened from the notification | Daily schedule (topic `daily_recipe`, 1:00 PM) | Review before publishing the campaign |
+| --- | --- | --- |
+| <img src="screenshots/mis_3_randomRecipe.png" width="260" height="494"> | <img src="screenshots/mis_3_firebase_vreme.png" width="260" height="494"> | <img src="screenshots/mis_3_firebase_review.png" width="260" height="494"> |
