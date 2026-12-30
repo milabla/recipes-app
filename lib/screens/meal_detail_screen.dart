@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:lab2_mis_recipes_app/models/meal_summary.dart';
+import 'package:lab2_mis_recipes_app/services/favorites_service.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../models/meal_detail.dart';
@@ -96,7 +98,35 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
                 ),
               ),
               const SizedBox(height: 4),
-              Text('${meal.category} • ${meal.area}'),
+              Row(
+                children: [
+                  Expanded(child: Text('${meal.category} • ${meal.area}')),
+                  ListenableBuilder(
+                    listenable: FavoritesService.instance,
+                    builder: (context, _) {
+                      final isFav = FavoritesService.instance.isFavorite(
+                        meal.id,
+                      );
+                      return TextButton.icon(
+                        style: TextButton.styleFrom(
+                          foregroundColor: Colors.red,
+                        ),
+                        icon: Icon(
+                          isFav ? Icons.favorite : Icons.favorite_border,
+                        ),
+                        label: const Text('Favorites'),
+                        onPressed: () => FavoritesService.instance.toggle(
+                          MealSummary(
+                            id: meal.id,
+                            name: meal.name,
+                            thumbnail: meal.thumbnail,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
               if (meal.youtube.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 ElevatedButton.icon(

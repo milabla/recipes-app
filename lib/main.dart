@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 import 'screens/categories_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+import 'services/notification_service.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(const MyApp());
+  NotificationService.init();
 }
 
 class MyApp extends StatelessWidget {
@@ -14,6 +20,7 @@ class MyApp extends StatelessWidget {
 
     return MaterialApp(
       title: 'Recipes',
+      navigatorKey: NotificationService.navigatorKey,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: colorScheme,

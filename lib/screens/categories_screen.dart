@@ -5,6 +5,7 @@ import '../widgets/category_card.dart';
 import '../widgets/search_field.dart';
 import 'meal_detail_screen.dart';
 import 'meals_screen.dart';
+import 'favorites_screen.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -52,9 +53,21 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       appBar: AppBar(
         title: const Text('🍽️ Categories'),
         actions: [
-          IconButton(
-            tooltip: 'Random recipe',
+          TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
+            icon: const Icon(Icons.favorite),
+            label: const Text('Favorites'),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+              );
+            },
+          ),
+          TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
             icon: const Icon(Icons.casino),
+            label: const Text('Random'),
             onPressed: () {
               Navigator.push(
                 context,

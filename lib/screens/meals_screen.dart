@@ -3,6 +3,7 @@ import '../models/meal_summary.dart';
 import '../services/meal_service.dart';
 import '../widgets/meal_grid_item.dart';
 import '../widgets/search_field.dart';
+import 'favorites_screen.dart';
 import 'meal_detail_screen.dart';
 
 class MealsScreen extends StatefulWidget {
@@ -66,9 +67,21 @@ class _MealsScreenState extends State<MealsScreen> {
       appBar: AppBar(
         title: Text('🍴 ${widget.category}'),
         actions: [
-          IconButton(
-            tooltip: 'Random recipe',
+          TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
+            icon: const Icon(Icons.favorite),
+            label: const Text('Favorites'),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+              );
+            },
+          ),
+          TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
             icon: const Icon(Icons.casino),
+            label: const Text('Random'),
             onPressed: () {
               Navigator.push(
                 context,
